@@ -1,4 +1,3 @@
-
 // Homepage Specific JavaScript
 // Video optimization and hero animations
 
@@ -9,53 +8,58 @@ class Homepage {
 
     init() {
         this.setupVideo();
-        this.setupHeroAnimations();
+        this.setupTypingAnimation();
         this.setupCounterAnimation();
         this.setupScrollAnimations();
     }
 
-    setupVideo() {
-        const desktopVideo = document.querySelector('.desktop-video');
-        const mobileVideo = document.querySelector('.mobile-video');
+    setupTypingAnimation() {
+        const typingText = document.querySelector('.typing-text');
         
-        if (!desktopVideo || !mobileVideo) return;
-        
-        // Show appropriate video based on device
-        this.adjustVideoForDevice();
-        window.addEventListener('resize', () => this.adjustVideoForDevice());
-        
-        // Optimize video loading
-        this.optimizeVideoLoading(desktopVideo);
-        this.optimizeVideoLoading(mobileVideo);
+        if (typingText) {
+            // Remove cursor after animation completes (3.5s typing + 4 blinks * 0.75s = ~6.5s total)
+            setTimeout(() => {
+                typingText.style.borderRight = 'none';
+            }, 6500); // 6.5 seconds total
+            
+            // Also remove on mobile immediately (no animation on mobile)
+            if (window.innerWidth <= 768) {
+                typingText.style.borderRight = 'none';
+                typingText.style.animation = 'none';
+            }
+            
+            // Listen for resize to handle mobile/desktop switch
+            window.addEventListener('resize', () => {
+                if (window.innerWidth <= 768) {
+                    typingText.style.borderRight = 'none';
+                    typingText.style.animation = 'none';
+                }
+            });
+        }
     }
 
-    adjustVideoForDevice() {
-        const desktopVideo = document.querySelector('.desktop-video');
-        const mobileVideo = document.querySelector('.mobile-video');
+    setupVideo() {
+        const heroVideo = document.querySelector('.hero-video');
         
-        if (window.innerWidth <= 768) {
-            // Mobile device
-            desktopVideo.style.display = 'none';
-            mobileVideo.style.display = 'block';
-            
-            if (mobileVideo.paused) {
-                mobileVideo.play().catch(e => {
-                    console.log('Mobile video autoplay failed:', e);
-                    this.showFallbackImage();
-                });
+        if (!heroVideo) return;
+        
+        // Single video for all devices
+        this.optimizeVideoLoading(heroVideo);
+        
+        // Adjust video playback
+        heroVideo.play().catch(e => {
+            console.log('Video autoplay failed:', e);
+            this.showFallbackImage();
+        });
+        
+        // Handle page visibility
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                heroVideo.pause();
+            } else {
+                heroVideo.play().catch(e => console.log('Video play failed:', e));
             }
-        } else {
-            // Desktop device
-            mobileVideo.style.display = 'none';
-            desktopVideo.style.display = 'block';
-            
-            if (desktopVideo.paused) {
-                desktopVideo.play().catch(e => {
-                    console.log('Desktop video autoplay failed:', e);
-                    this.showFallbackImage();
-                });
-            }
-        }
+        });
     }
 
     optimizeVideoLoading(video) {
@@ -101,16 +105,6 @@ class Homepage {
         }
     }
 
-    setupHeroAnimations() {
-        // Animate hero content on load
-        window.addEventListener('load', () => {
-            const heroContent = document.querySelector('.hero-content');
-            if (heroContent) {
-                heroContent.style.animation = 'heroFadeIn 1s ease 0.3s forwards';
-            }
-        });
-    }
-
     setupCounterAnimation() {
         const statNumbers = document.querySelectorAll('.stat-number');
         
@@ -140,10 +134,10 @@ class Homepage {
             if (current >= target) {
                 current = target;
                 clearInterval(timer);
+                element.classList.add('counted');
             }
             
             element.textContent = Math.floor(current) + (isPercentage ? '%' : '+');
-            element.classList.add('counted');
         }, 16);
     }
 
@@ -151,7 +145,6 @@ class Homepage {
         // Parallax effect for hero section
         window.addEventListener('scroll', () => {
             this.applyParallax();
-            this.applyScrollEffects();
         });
     }
 
@@ -166,50 +159,15 @@ class Homepage {
             hero.style.transform = `translateY(${rate}px)`;
         }
     }
-
-    applyScrollEffects() {
-        // Add scroll-based effects to elements
-        const elements = document.querySelectorAll('[data-scroll-effect]');
-        const scrollY = window.scrollY;
-        const windowHeight = window.innerHeight;
-        
-        elements.forEach(element => {
-            const elementTop = element.getBoundingClientRect().top + scrollY;
-            const elementBottom = elementTop + element.offsetHeight;
-            
-            if (scrollY > elementTop - windowHeight * 0.8 && 
-                scrollY < elementBottom) {
-                const progress = (scrollY - elementTop + windowHeight * 0.8) / 
-                                (element.offsetHeight + windowHeight * 0.6);
-                this.applyScrollEffect(element, progress);
-            }
-        });
-    }
-
-    applyScrollEffect(element, progress) {
-        const effect = element.getAttribute('data-scroll-effect');
-        
-        switch(effect) {
-            case 'fade':
-                element.style.opacity = 1 - progress;
-                break;
-            case 'slide-up':
-                element.style.transform = `translateY(${progress * 50}px)`;
-                break;
-            case 'scale':
-                const scale = 1 - (progress * 0.3);
-                element.style.transform = `scale(${scale})`;
-                break;
-        }
-    }
 }
 
 // Initialize homepage when DOM is loaded
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => new Homepage());
-} else {
-    new Homepage();
-}
+document.addEventListener('DOMContentLoaded', () => {
+    // Check if we're on homepage by looking for hero section
+    if (document.querySelector('.hero-video')) {
+        new Homepage();
+    }
+});
 
 // Performance optimization for touch devices
 if ('ontouchstart' in window) {
@@ -233,28 +191,6 @@ mediaQuery.addEventListener('change', () => {
         document.documentElement.classList.remove('reduced-motion');
     }
 });
-
-// Image preloading for critical images
-function preloadCriticalImages() {
-    const criticalImages = [
-        'images/photo-1705321963943-de94bb3f0dd3.jfif',
-        'images/photo-1594568773147-a072c75e71c6.jfif'
-    ];
-    
-    criticalImages.forEach(src => {
-        const img = new Image();
-        img.src = src;
-    });
-}
-
-// Preload images when idle
-if ('requestIdleCallback' in window) {
-    requestIdleCallback(() => {
-        preloadCriticalImages();
-    }, { timeout: 2000 });
-} else {
-    window.addEventListener('load', preloadCriticalImages);
-}
 
 // Add CSS for animations
 const style = document.createElement('style');
@@ -281,6 +217,47 @@ style.textContent = `
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
+    }
+    
+    .typing-text {
+        display: inline-block;
+        overflow: hidden;
+        border-right: 3px solid #e63946;
+        white-space: nowrap;
+        animation: 
+            typing 3.5s steps(40, end) forwards,
+            blink-caret .75s step-end 4;
+        width: 0;
+    }
+    
+    @keyframes typing {
+        from { width: 0 }
+        to { width: 100% }
+    }
+    
+    @keyframes blink-caret {
+        from, to { border-color: transparent }
+        50% { border-color: #e63946; }
+    }
+    
+    @media (max-width: 768px) {
+        .typing-text {
+            white-space: normal;
+            border-right: none;
+            animation: mobileFadeIn 1s ease 0.5s forwards;
+            width: auto;
+        }
+        
+        @keyframes mobileFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
     }
 `;
 document.head.appendChild(style);

@@ -1,4 +1,3 @@
-
 // ASCENT HOMES - Main JavaScript
 // Optimized for performance and mobile
 
@@ -22,8 +21,10 @@ class App {
         // Initialize smooth scroll
         this.smoothScroll = new SmoothScroll();
         
-        // Initialize form handling
-        this.contactForm = new ContactForm();
+        // Initialize form handling (only if form exists)
+        if (document.getElementById('contactForm')) {
+            this.contactForm = new ContactForm();
+        }
         
         // Initialize lazy loading
         this.lazyLoader = new LazyLoader();

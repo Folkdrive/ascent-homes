@@ -36,8 +36,9 @@
             position: relative;
             height: 100vh;
             min-height: 700px;
-            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.3)), #1a1a1a;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.1)), #1a1a1a;
             overflow: hidden;
+            padding-top: 120px; /* Increased for logo space */
         }
         
         .video-container {
@@ -56,10 +57,32 @@
             text-align: center;
             opacity: 0;
             animation: fadeIn 0.8s ease 0.3s forwards;
+            padding-top: 80px; /* Increased top padding */
         }
         
         @keyframes fadeIn {
             to { opacity: 1; }
+        }
+        
+        /* Ensure logo is visible */
+        .logo-img {
+            height: 70px; /* Increased height */
+            width: auto;
+            max-width: 250px;
+            object-fit: contain;
+        }
+        
+        /* Typing animation fix for cursor stopping */
+        .typing-text {
+            animation: 
+                typing 3.5s steps(40, end) forwards,
+                blink-caret .75s step-end 4;
+        }
+        
+        /* Hero subtitle - pure white */
+        .hero-subtitle {
+            color: #ffffff !important;
+            opacity: 0.95;
         }
     </style>
 </head>
@@ -70,22 +93,23 @@
             <nav class="navbar">
                 <div class="logo">
                     <a href="index.html">
-                        <span class="logo-text">ASCENT HOMES</span>
+                        <!-- Make sure the logo path is correct -->
+                        <img src="assets/Ascent homes logo.png" alt="ASCENT HOMES Logo" class="logo-img">
                     </a>
                 </div>
                 
                 <div class="nav-menu" id="navMenu">
                     <ul class="nav-list">
-                        <li class="nav-item"><a href="#home" class="nav-link active">Home</a></li>
-                        <li class="nav-item"><a href="#about" class="nav-link">About Us</a></li>
-                        <li class="nav-item"><a href="#services" class="nav-link">Services</a></li>
-                        <li class="nav-item"><a href="#projects" class="nav-link">Projects</a></li>
-                        <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+                        <li class="nav-item"><a href="index.html" class="nav-link active">Home</a></li>
+                        <li class="nav-item"><a href="about.html" class="nav-link">About Us</a></li>
+                        <li class="nav-item"><a href="services.html" class="nav-link">Services</a></li>
+                        <li class="nav-item"><a href="projects.html" class="nav-link">Projects</a></li>
+                        <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
                     </ul>
                 </div>
                 
                 <div class="nav-cta">
-                    <a href="#contact" class="btn btn-primary btn-small">Get Quote</a>
+                    <a href="contact.html" class="btn btn-primary btn-small">Get Quote</a>
                 </div>
                 
                 <div class="hamburger" id="hamburger">
@@ -100,19 +124,12 @@
     <!-- Hero Section -->
     <section id="home" class="hero">
         <div class="video-container">
-            <!-- Desktop video (high quality) -->
+            <!-- Single video for all devices -->
             <video autoplay muted loop playsinline preload="auto" 
-                   class="hero-video desktop-video"
+                   class="hero-video"
                    aria-label="Construction progress video background">
                 <source src="videos/7578544-uhd_3840_2160_30fps.mp4" type="video/mp4">
                 <img src="images/photo-1705321963943-de94bb3f0dd3.jfif" alt="ASCENT HOMES Construction Site" loading="eager">
-            </video>
-            
-            <!-- Mobile video (optimized) -->
-            <video autoplay muted loop playsinline preload="auto" 
-                   class="hero-video mobile-video"
-                   aria-label="Construction progress video background">
-                <source src="videos/211152_tiny.mp4" type="video/mp4">
             </video>
             
             <div class="video-overlay"></div>
@@ -121,7 +138,7 @@
         <div class="hero-content container">
             <div class="hero-text">
                 <h1 class="hero-title">
-                    Building Your Dreams<br>
+                    <span class="typing-text">Building Your Dreams</span><br>
                     <span class="highlight">With Precision</span>
                 </h1>
                 <p class="hero-subtitle">
@@ -129,10 +146,10 @@
                     timely delivery, and customer satisfaction
                 </p>
                 <div class="hero-buttons">
-                    <a href="#contact" class="btn btn-primary btn-large">
+                    <a href="contact.html" class="btn btn-primary btn-large">
                         <i class="fas fa-phone-alt"></i> Get Free Consultation
                     </a>
-                    <a href="#projects" class="btn btn-secondary btn-large">
+                    <a href="projects.html" class="btn btn-secondary btn-large">
                         <i class="fas fa-eye"></i> View Our Projects
                     </a>
                 </div>
@@ -244,8 +261,8 @@
                         </div>
                     </div>
                     
-                    <a href="#contact" class="btn btn-outline">
-                        <i class="fas fa-envelope"></i> Contact Us Today
+                    <a href="about.html" class="btn btn-outline">
+                        <i class="fas fa-arrow-right"></i> Learn More About Us
                     </a>
                 </div>
             </div>
@@ -315,6 +332,12 @@
                         <li><i class="fas fa-check"></i> Exterior Makeovers</li>
                     </ul>
                 </div>
+            </div>
+            
+            <div class="text-center mt-4">
+                <a href="services.html" class="btn btn-primary">
+                    <i class="fas fa-list"></i> View All Services
+                </a>
             </div>
         </div>
     </section>
@@ -406,7 +429,7 @@
                                 <h4>Modern Villa</h4>
                                 <p>Bangalore • Residential</p>
                             </div>
-                            <a href="#" class="project-link">
+                            <a href="projects.html" class="project-link">
                                 <i class="fas fa-arrow-right"></i>
                             </a>
                         </div>
@@ -421,7 +444,7 @@
                                 <h4>Office Complex</h4>
                                 <p>Chennai • Commercial</p>
                             </div>
-                            <a href="#" class="project-link">
+                            <a href="projects.html" class="project-link">
                                 <i class="fas fa-arrow-right"></i>
                             </a>
                         </div>
@@ -436,7 +459,7 @@
                                 <h4>Luxury Interior</h4>
                                 <p>Hyderabad • Interior</p>
                             </div>
-                            <a href="#" class="project-link">
+                            <a href="projects.html" class="project-link">
                                 <i class="fas fa-arrow-right"></i>
                             </a>
                         </div>
@@ -451,7 +474,7 @@
                                 <h4>Architectural Design</h4>
                                 <p>Pune • Design</p>
                             </div>
-                            <a href="#" class="project-link">
+                            <a href="projects.html" class="project-link">
                                 <i class="fas fa-arrow-right"></i>
                             </a>
                         </div>
@@ -466,7 +489,7 @@
                                 <h4>Commercial Building</h4>
                                 <p>Mumbai • Commercial</p>
                             </div>
-                            <a href="#" class="project-link">
+                            <a href="projects.html" class="project-link">
                                 <i class="fas fa-arrow-right"></i>
                             </a>
                         </div>
@@ -481,7 +504,7 @@
                                 <h4>Ongoing Project</h4>
                                 <p>Delhi • Construction</p>
                             </div>
-                            <a href="#" class="project-link">
+                            <a href="projects.html" class="project-link">
                                 <i class="fas fa-arrow-right"></i>
                             </a>
                         </div>
@@ -490,7 +513,7 @@
             </div>
             
             <div class="text-center mt-4">
-                <a href="#contact" class="btn btn-primary">
+                <a href="projects.html" class="btn btn-primary">
                     <i class="fas fa-images"></i> View All Projects
                 </a>
             </div>
@@ -504,97 +527,12 @@
                 <h2>Ready to Start Your Construction Project?</h2>
                 <p>Contact us today for a free consultation and quote. Let's build something amazing together.</p>
                 <div class="cta-buttons">
-                    <a href="#contact" class="btn btn-primary btn-large">
+                    <a href="contact.html" class="btn btn-primary btn-large">
                         <i class="fas fa-phone-alt"></i> Call Now: +91 98862 85075
                     </a>
-                    <a href="#contact" class="btn btn-secondary btn-large">
+                    <a href="contact.html" class="btn btn-secondary btn-large">
                         <i class="fas fa-envelope"></i> Get Free Quote
                     </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="section section-light">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-subtitle">Contact Us</span>
-                <h2 class="section-title">Get In Touch</h2>
-                <p class="section-description">
-                    Have questions or ready to start your project? Contact us today.
-                </p>
-            </div>
-            
-            <div class="contact-content">
-                <div class="contact-info">
-                    <div class="contact-card">
-                        <div class="contact-icon">
-                            <i class="fas fa-map-marker-alt"></i>
-                        </div>
-                        <h4>Our Location</h4>
-                        <p>ASCENT HOMES Construction Services</p>
-                    </div>
-                    
-                    <div class="contact-card">
-                        <div class="contact-icon">
-                            <i class="fas fa-phone-alt"></i>
-                        </div>
-                        <h4>Phone Number</h4>
-                        <p><a href="tel:+919886285075">+91 98862 85075</a></p>
-                    </div>
-                    
-                    <div class="contact-card">
-                        <div class="contact-icon">
-                            <i class="fas fa-envelope"></i>
-                        </div>
-                        <h4>Email Address</h4>
-                        <p><a href="mailto:nlawnday@gmail.com">nlawnday@gmail.com</a></p>
-                    </div>
-                    
-                    <div class="contact-card">
-                        <div class="contact-icon">
-                            <i class="fas fa-clock"></i>
-                        </div>
-                        <h4>Working Hours</h4>
-                        <p>Mon - Sat: 9:00 AM - 6:00 PM</p>
-                    </div>
-                </div>
-                
-                <div class="contact-form-container">
-                    <form id="contactForm" class="contact-form">
-                        <div class="form-row">
-                            <div class="form-group">
-                                <input type="text" name="name" placeholder="Your Name *" required>
-                            </div>
-                            <div class="form-group">
-                                <input type="email" name="email" placeholder="Your Email *" required>
-                            </div>
-                        </div>
-                        
-                        <div class="form-row">
-                            <div class="form-group">
-                                <input type="tel" name="phone" placeholder="Phone Number">
-                            </div>
-                            <div class="form-group">
-                                <select name="service" required>
-                                    <option value="">Select Service *</option>
-                                    <option value="residential">Residential Construction</option>
-                                    <option value="commercial">Commercial Projects</option>
-                                    <option value="turnkey">Turnkey Solutions</option>
-                                    <option value="renovation">Renovation & Interior</option>
-                                </select>
-                            </div>
-                        </div>
-                        
-                        <div class="form-group">
-                            <textarea name="message" placeholder="Your Message *" rows="5" required></textarea>
-                        </div>
-                        
-                        <button type="submit" class="btn btn-primary btn-full">
-                            <i class="fas fa-paper-plane"></i> Send Message
-                        </button>
-                    </form>
                 </div>
             </div>
         </div>
@@ -618,21 +556,21 @@
                 <div class="footer-section">
                     <h4>Quick Links</h4>
                     <ul>
-                        <li><a href="#home">Home</a></li>
-                        <li><a href="#about">About Us</a></li>
-                        <li><a href="#services">Services</a></li>
-                        <li><a href="#projects">Projects</a></li>
-                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="contact.html">Contact</a></li>
                     </ul>
                 </div>
                 
                 <div class="footer-section">
                     <h4>Our Services</h4>
                     <ul>
-                        <li><a href="#">Residential Construction</a></li>
-                        <li><a href="#">Commercial Projects</a></li>
-                        <li><a href="#">Turnkey Solutions</a></li>
-                        <li><a href="#">Renovation & Interior</a></li>
+                        <li><a href="services.html">Residential Construction</a></li>
+                        <li><a href="services.html">Commercial Projects</a></li>
+                        <li><a href="services.html">Turnkey Solutions</a></li>
+                        <li><a href="services.html">Renovation & Interior</a></li>
                     </ul>
                 </div>
                 
@@ -645,7 +583,7 @@
             </div>
             
             <div class="footer-bottom">
-                <p>&copy; <span id="currentYear"></span> ASCENT HOMES. All rights reserved.</p>
+                <p>&copy; <span class="current-year">2024</span> ASCENT HOMES. All rights reserved.</p>
                 <p>Developed by <a href="https://www.folkdrive.in" target="_blank" rel="noopener">Folkdrive India Pvt Ltd</a></p>
             </div>
         </div>
@@ -658,55 +596,6 @@
 
     <!-- JavaScript -->
     <script src="js/main.js"></script>
-    <script src="js/home.js" defer></script>
-    
-    <!-- Initialize Video -->
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Video initialization
-            const desktopVideo = document.querySelector('.desktop-video');
-            const mobileVideo = document.querySelector('.mobile-video');
-            
-            // Show appropriate video based on device
-            function initVideo() {
-                if (window.innerWidth <= 768) {
-                    if (desktopVideo) desktopVideo.style.display = 'none';
-                    if (mobileVideo) {
-                        mobileVideo.style.display = 'block';
-                        mobileVideo.play().catch(e => console.log('Mobile video play failed:', e));
-                    }
-                } else {
-                    if (mobileVideo) mobileVideo.style.display = 'none';
-                    if (desktopVideo) {
-                        desktopVideo.style.display = 'block';
-                        desktopVideo.play().catch(e => console.log('Desktop video play failed:', e));
-                    }
-                }
-            }
-            
-            initVideo();
-            window.addEventListener('resize', initVideo);
-            
-            // Set current year
-            document.getElementById('currentYear').textContent = new Date().getFullYear();
-            
-            // Animate stats
-            const stats = document.querySelectorAll('.stat-number');
-            stats.forEach(stat => {
-                const target = parseInt(stat.getAttribute('data-count'));
-                const increment = target / 100;
-                let current = 0;
-                
-                const timer = setInterval(() => {
-                    current += increment;
-                    if (current >= target) {
-                        current = target;
-                        clearInterval(timer);
-                    }
-                    stat.textContent = Math.floor(current) + (stat.getAttribute('data-count') === '98' ? '%' : '+');
-                }, 20);
-            });
-        });
-    </script>
+    <script src="js/home.js"></script>
 </body>
 </html>
