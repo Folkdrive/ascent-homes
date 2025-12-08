@@ -34,6 +34,9 @@ class App {
         
         // Initialize back to top button
         this.backToTop = new BackToTop();
+        
+        // Initialize header scroll effects
+        this.headerEffects = new HeaderEffects();
     }
 
     setupEventListeners() {
@@ -56,6 +59,13 @@ class App {
         // Handle load event
         window.addEventListener('load', () => {
             this.handlePageLoad();
+        });
+        
+        // Handle scroll for header effects
+        window.addEventListener('scroll', () => {
+            if (this.headerEffects) {
+                this.headerEffects.handleScroll();
+            }
         });
     }
 
@@ -171,6 +181,8 @@ class Navigation {
         this.navMenu = document.getElementById('navMenu');
         this.hamburger = document.getElementById('hamburger');
         this.navLinks = document.querySelectorAll('.nav-link');
+        this.mobileCta = document.querySelector('.mobile-cta');
+        this.mobilePhone = document.querySelector('.mobile-phone');
         this.init();
     }
 
@@ -179,6 +191,17 @@ class Navigation {
         
         this.hamburger.addEventListener('click', () => this.toggleMenu());
         this.navLinks.forEach(link => link.addEventListener('click', () => this.closeMenu()));
+        
+        // Mobile CTA click handler
+        if (this.mobileCta) {
+            this.mobileCta.addEventListener('click', () => this.closeMenu());
+        }
+        
+        // Mobile phone click handler
+        if (this.mobilePhone) {
+            this.mobilePhone.addEventListener('click', () => this.closeMenu());
+        }
+        
         this.setupScrollSpy();
     }
 
@@ -245,6 +268,28 @@ class SmoothScroll {
                 top: targetPosition,
                 behavior: 'smooth'
             });
+        }
+    }
+}
+
+class HeaderEffects {
+    constructor() {
+        this.header = document.querySelector('.header');
+        this.logo = document.querySelector('.logo');
+        this.logoImg = document.querySelector('.logo-img');
+        this.init();
+    }
+
+    init() {
+        if (!this.header) return;
+        this.handleScroll();
+    }
+
+    handleScroll() {
+        if (window.scrollY > 50) {
+            this.header.classList.add('scrolled');
+        } else {
+            this.header.classList.remove('scrolled');
         }
     }
 }
